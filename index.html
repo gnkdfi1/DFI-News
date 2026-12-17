@@ -1,82 +1,71 @@
----
----
 <!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>뉴스레터 | 디지털미래연구소</title>
+<title>DFI Newsletters | 디지털미래연구소</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
+:root{--bg:#0b1c3d;--blue:#2e5bff;--soft:#8ea6ff;--ink:#f4f6fc;--mut:#a4b0d0;--line:rgba(255,255,255,.16)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0b0e1a;color:#f4f5fb;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
-.wrap{max-width:860px;margin:0 auto;padding:clamp(48px,10vh,110px) clamp(20px,5vw,48px)}
-.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;color:#9ea2ff}
-h1{font-size:clamp(32px,6vw,60px);line-height:1.12;letter-spacing:-.035em;font-weight:800;margin:12px 0 10px}
-.sub{color:#a3a7c4;font-size:16px;margin-bottom:clamp(32px,6vh,56px)}
-ul{list-style:none;border-top:1px solid rgba(255,255,255,.16)}
-li a{display:grid;grid-template-columns:120px 1fr auto;gap:18px;align-items:baseline;padding:22px 4px;border-bottom:1px solid rgba(255,255,255,.16);color:inherit;text-decoration:none;transition:background .2s}
-li a:hover,li a:focus-visible{background:rgba(158,162,255,.12)}
-.date{font-size:14px;color:#9ea2ff;font-weight:700;font-variant-numeric:tabular-nums}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+
+/* 머리 영역: 남색 배경 + 우측 동그라미 */
+.hero{position:relative;overflow:hidden;min-height:clamp(300px,46vw,420px);display:flex;align-items:flex-end}
+.hero .wrap{width:100%;position:relative;z-index:1;padding-top:clamp(56px,9vh,96px);padding-bottom:clamp(36px,6vh,60px)}
+.orb{position:absolute;z-index:0;top:50%;right:clamp(-150px,-9vw,-60px);width:clamp(260px,40vw,400px);aspect-ratio:1;transform:translateY(-50%)}
+.orb svg{display:block;width:100%;height:100%}
+.orb text{font-family:inherit;font-weight:700;fill:#fff}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--soft)}
+h1{font-size:clamp(34px,6.4vw,64px);line-height:1.1;letter-spacing:-.035em;font-weight:800;margin:12px 0 10px;max-width:10em}
+.by{color:var(--mut);font-size:16px}
+
+/* 목록 */
+ul{list-style:none;border-top:1px solid var(--line);margin-bottom:clamp(56px,10vh,110px)}
+li a{display:grid;grid-template-columns:120px 1fr auto;gap:18px;align-items:baseline;padding:22px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;transition:background .2s}
+li a:hover,li a:focus-visible{background:rgba(46,91,255,.2)}
+.date{font-size:14px;color:var(--soft);font-weight:700;font-variant-numeric:tabular-nums}
 .title{display:block;font-size:clamp(17px,2.2vw,22px);font-weight:700;letter-spacing:-.02em}
-.series{display:block;font-size:13px;color:#a3a7c4;margin-top:2px}
-.go{color:#a3a7c4}
-.empty{padding:22px 4px;color:#a3a7c4}
-footer{margin-top:48px;font-size:13px;color:#a3a7c4}
-@media (max-width:600px){li a{grid-template-columns:1fr;gap:4px}.go{display:none}}
+.series{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.go{color:var(--mut)}
+@media (max-width:640px){
+  li a{grid-template-columns:1fr;gap:4px}.go{display:none}
+  .hero{min-height:0;display:block}
+  .orb{position:relative;top:auto;right:auto;transform:none;width:min(62vw,250px);margin:36px -70px 0 auto}
+  .hero .wrap{padding-top:22px}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="kicker">디지털미래연구소 · AI MOBILITY LAB</div>
-  <h1>뉴스레터</h1>
-  <p class="sub">디지털미래연구소 브리핑 모음</p>
 
-  <!-- 저장소에 올라온 모든 .html 파일(이 index.html 제외)이 자동으로 목록에 들어갑니다. 직접 고칠 필요 없습니다. -->
-  <ul id="list">
-    {% assign files = site.static_files | where: "extname", ".html" | sort: "name" | reverse %}
-    {% for f in files %}
-    <li><a href="{{ f.path | remove_first: '/' }}" data-name="{{ f.basename }}"><span class="date"></span><span><span class="title">{{ f.basename }}</span><span class="series"></span></span><span class="go">→</span></a></li>
-    {% endfor %}
-    {% if files.size == 0 %}<li class="empty">아직 올라온 뉴스레터가 없습니다.</li>{% endif %}
+<header class="hero">
+  <div class="orb" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <circle cx="200" cy="200" r="197" fill="none" stroke="rgba(142,166,255,.14)" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="190" fill="none" stroke="rgba(142,166,255,.22)" stroke-width="1.5"/>
+      <circle cx="200" cy="200" r="182" fill="none" stroke="#2e5bff" stroke-width="3"/>
+      <circle cx="200" cy="200" r="82" fill="#2e5bff"/>
+      <text x="200" y="208" text-anchor="middle" font-size="24">Newsletter</text>
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="kicker">디지털미래연구소 AI Mobility Lab</div>
+    <h1>DFI Newsletters</h1>
+    <p class="by">이찬구 연구위원</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <ul>
+    <!-- ▼ 새 호를 낼 때: 아래 <li> 한 줄을 복사해 맨 위에 붙이고 파일명·날짜·제목·시리즈명만 바꾸세요 ▼ -->
+    <li><a href="issues/CMAI_Industry_20261218.html"><span class="date">2026.12.18</span><span><span class="title">AI는 창작 대체가 아닌 공정 재설계로</span><span class="series">CMAI Industry Brief</span></span><span class="go">→</span></a></li>
+    <li><a href="issues/CMAI_Policy_20261217.html"><span class="date">2026.12.17</span><span><span class="title">AI 생성물 표시는 글로벌 표준화, 저작권은 국가별 분기</span><span class="series">CMAI Policy Brief</span></span><span class="go">→</span></a></li>
+    <li><a href="issues/AMB_20261214.html"><span class="date">2026.12.14</span><span><span class="title">로보택시: 실증 넘어 전용차 양산·규모 경쟁</span><span class="series">Autonomous Mobility Briefing</span></span><span class="go">→</span></a></li>
+    <li><a href="issues/AFU_20261214.html"><span class="date">2026.12.14</span><span><span class="title">자율주행 트럭: 항만~거점 연결로 확장</span><span class="series">Autonomous Freight Updates</span></span><span class="go">→</span></a></li>
+    <!-- ▲ 여기까지 ▲ -->
   </ul>
+</main>
 
-  <footer>디지털미래연구소</footer>
-</div>
-
-<script>
-/* 각 뉴스레터 파일의 <title>을 읽어 제목·시리즈명을 채우고, 날짜순(최신이 위)으로 정렬합니다. */
-const list = document.getElementById("list");
-const links = [...list.querySelectorAll("a[data-name]")];
-const dateOf = s => { const m = (s || "").match(/(20\d{2})[.\-_]?(\d{2})[.\-_]?(\d{2})/); return m ? `${m[1]}.${m[2]}.${m[3]}` : ""; };
-
-async function readTitle(url){
-  const res = await fetch(url); if(!res.ok || !res.body) return "";
-  const reader = res.body.getReader(), dec = new TextDecoder("utf-8"); let buf = "";
-  while(buf.length < 20000){                      // 제목은 파일 앞부분에 있으므로 거기까지만 읽고 중단
-    const {done, value} = await reader.read(); if(done) break;
-    buf += dec.decode(value, {stream:true});
-    const m = buf.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-    if(m){ reader.cancel(); const t = document.createElement("textarea"); t.innerHTML = m[1]; return t.value.trim(); }
-  }
-  reader.cancel(); return "";
-}
-
-links.forEach(a => { a.querySelector(".date").textContent = a.dataset.date = dateOf(a.dataset.name); });
-Promise.all(links.map(async a => {
-  try{
-    const full = await readTitle(a.getAttribute("href")); if(!full) return;
-    const [title, ...rest] = full.split(" | ");
-    a.querySelector(".title").textContent = title;
-    const tail = rest.join(" | ");
-    if(!a.dataset.date){ a.dataset.date = dateOf(tail); a.querySelector(".date").textContent = a.dataset.date; }
-    a.querySelector(".series").textContent = tail.replace(/\s*20\d{2}[.\-]\d{2}[.\-]\d{2}\s*$/, "");
-  }catch(e){}
-})).then(() => {
-  links.map(a => a.parentNode)
-       .sort((x, y) => (y.firstChild.dataset.date || "").localeCompare(x.firstChild.dataset.date || ""))
-       .forEach(li => list.appendChild(li));
-});
-</script>
 </body>
 </html>
