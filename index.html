@@ -1,0 +1,60 @@
+html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>뉴스레터 아카이브</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #222; }
+    h1 { border-bottom: 2px solid #111; padding-bottom: 12px; font-size: 24px; }
+    ul { list-style: none; padding: 0; }
+    li { border-bottom: 1px solid #eee; padding: 14px 0; display: flex; justify-content: space-between; align-items: center; }
+    a { text-decoration: none; color: #0969da; font-weight: 600; font-size: 16px; }
+    a:hover { text-decoration: underline; }
+    .date { color: #666; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>📬 뉴스레터 아카이브</h1>
+  <ul id="list"><li>목록을 불러오는 중...</li></ul>
+
+  <script>
+    // ▼ 아래 두 줄만 본인의 GitHub 아이디와 저장소 이름으로 수정하세요
+    const USERNAME = 'gnkdfi1';
+    const REPO = 'DFI News';
+    const FOLDER = 'issues';
+
+    fetch(`https://github.com{USERNAME}/${REPO}/contents/${FOLDER}`)
+      .then(res => res.json())
+      .then(files => {
+        const list = document.getElementById('list');
+        const htmlFiles = files
+          .filter(f => f.name.endsWith('.html'))
+          .sort((a, b) => b.name.localeCompare(a.name));
+
+        if (htmlFiles.length === 0) {
+          list.innerHTML = '<li>아직 발행된 뉴스레터가 없습니다.</li>';
+          return;
+        }
+
+        list.innerHTML = htmlFiles.map(file => {
+          const rawName = file.name.replace('.html', '');
+          const parts = rawName.split('_');
+          const date = parts.length > 1 ? parts[0] : '';
+          const title = parts.length > 1 ? parts.slice(1).join(' ') : rawName;
+
+          return `
+            <li>
+              <a href="./${FOLDER}/${encodeURIComponent(file.name)}">${title}</a>
+              <span class="date">${date}</span>
+            </li>
+          `;
+        }).join('');
+      })
+      .catch(() => {
+        document.getElementById('list').innerHTML = '<li>목록을 불러오지 못했습니다.</li>';
+      });
+  </script>
+</body>
+</html>
